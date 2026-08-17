@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia de Prova · Ciências Humanas — Lógica, Sociedade e Geopolítica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Uncial+Antiqua&family=Fredoka+One&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080604; --bg2:#0f0c08; --bg3:#181209;
+  --gold:#c9a035; --gold-light:#e8c96a; --gold-dark:#7a5e1a;
+  --red:#c0392b; --red-bg:#100404;
+  --text:#ccc0a0; --cream:#f0e2c4; --cream-soft:#a89070;
+  --divider: rgba(201,160,53,0.18);
+  --shadow: rgba(0,0,0,0.55);
+  --gold-rgb: 201,160,53;
+  --red-rgb: 192,57,43;
+}
+body.light-mode{
+  --bg:#f5f0e8; --bg2:#ede5d4; --bg3:#e3d8c2;
+  --gold:#8b6010; --gold-light:#a97a17; --gold-dark:#6b4a0d;
+  --red:#a93226; --red-bg:#fbeae8;
+  --text:#3a2c18; --cream:#2b2011; --cream-soft:#5c4a30;
+  --divider: rgba(139,96,16,0.28);
+  --shadow: rgba(80,60,20,0.14);
+  --gold-rgb: 139,96,16;
+  --red-rgb: 169,50,38;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth; scroll-padding-top:104px;}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:'Cormorant Garamond', serif;
+  transition:background-color .5s ease, color .5s ease;
+  overflow-x:hidden;
+}
+h1,h2,h3,h4{font-family:'Cormorant SC', serif; color:var(--cream); margin:0; font-weight:600;}
+a{color:var(--gold-light);}
+p{line-height:1.75; margin:0 0 1rem;}
+ul,ol{line-height:1.75;}
+::selection{background:rgba(var(--gold-rgb),.35); color:var(--cream);}
+:focus-visible{outline:2px solid var(--gold-light); outline-offset:3px;}
+
+/* ===== PROGRESS BAR ===== */
+.progress-bar{position:fixed; top:0; left:0; height:2px; width:0%; background:linear-gradient(90deg, var(--red), var(--gold-light)); z-index:1002; transition:width .1s linear;}
+
+/* ===== TAB BAR ===== */
+.tabbar{position:fixed; top:0; left:0; right:0; height:52px; z-index:1000; display:flex; background:var(--bg2); border-bottom:1px solid var(--divider); padding-top:2px;}
+.tab-btn{flex:1; border:none; cursor:pointer; font-family:'Cormorant SC',serif; font-size:1rem; letter-spacing:.04em; text-transform:uppercase; display:flex; align-items:center; justify-content:center; gap:.5rem; transition:background .3s ease, color .3s ease;}
+.tab-btn.tab-dark{background:var(--bg3); color:var(--cream-soft);}
+.tab-btn.tab-dark.active{color:var(--gold-light); background:var(--bg);}
+.tab-btn.tab-light{background:linear-gradient(120deg,#e8dcc0,#f2e6c9); color:#6b4a0d;}
+.tab-btn.tab-light.active{background:linear-gradient(120deg,#ffe9a8,#ffd977); color:#5c3d0a; box-shadow:inset 0 -3px 0 #b8860b;}
+.tab-chip{position:absolute; right:1rem; top:50%; transform:translateY(-50%); font-family:'Cormorant Garamond',serif; font-style:italic; font-size:.8rem; color:var(--gold); border:1px solid var(--divider); padding:.2rem .7rem; border-radius:20px; background:rgba(var(--gold-rgb),.06); pointer-events:none; display:none;}
+@media(min-width:640px){.tab-chip{display:block;}}
+
+/* ===== SECONDARY NAV ===== */
+.subnav{position:sticky; top:52px; z-index:999; background:var(--bg2); border-bottom:1px solid var(--divider); overflow-x:auto; white-space:nowrap;}
+.nav-links{display:flex; justify-content:center; gap:2rem; padding:.85rem 1.5rem; min-width:max-content; margin:0 auto;}
+.nav-link{font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1rem; color:var(--cream-soft); text-decoration:none; padding:.2rem .1rem; border-bottom:2px solid transparent; transition:color .25s ease, border-color .25s ease;}
+.nav-link:hover{color:var(--gold-light); border-bottom-color:rgba(var(--gold-rgb),.4);}
+.nav-link.active{color:var(--gold-light); border-bottom-color:var(--gold-light);}
+
+/* ===== PANELS ===== */
+.panel{display:none;}
+.panel.active{display:block;}
+
+/* ===== HERO ===== */
+.hero{min-height:92vh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:7rem 1.5rem 3rem; position:relative; background:radial-gradient(circle at 50% 30%, var(--bg3), var(--bg) 70%);}
+.hero-symbol{font-family:'Uncial Antiqua',cursive; font-size:clamp(3.2rem,9vw,6rem); color:var(--gold); text-shadow:0 0 28px rgba(var(--gold-rgb),.45); animation:float 6s ease-in-out infinite; margin-bottom:1.25rem;}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-14px);}}
+.hero-eyebrow{font-family:'Cormorant Garamond',serif; letter-spacing:.22em; text-transform:uppercase; font-size:.85rem; color:var(--gold-light); margin-bottom:1rem;}
+.hero-title{font-size:clamp(2.6rem,6.5vw,5rem); letter-spacing:.015em; line-height:1.08;}
+.hero-subtitle{font-family:'Cormorant Garamond',serif; font-style:italic; font-size:clamp(1.05rem,2.3vw,1.4rem); color:var(--cream-soft); margin-top:1rem; max-width:640px;}
+.hero-meta{display:flex; flex-wrap:wrap; justify-content:center; gap:.75rem; margin-top:2.25rem;}
+.meta-tag{border:1px solid var(--divider); border-radius:20px; padding:.4rem 1.1rem; font-size:.82rem; letter-spacing:.06em; text-transform:uppercase; color:var(--cream-soft); background:rgba(var(--gold-rgb),.04);}
+.scroll-cue{position:absolute; bottom:2rem; left:50%; transform:translateX(-50%); font-size:.75rem; letter-spacing:.25em; text-transform:uppercase; color:var(--cream-soft); display:flex; flex-direction:column; align-items:center; gap:.4rem;}
+.scroll-cue span.arrow{font-size:1.1rem; animation:pulse 1.8s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:.35; transform:translateY(0);}50%{opacity:1; transform:translateY(6px);}}
+
+/* ===== CONTENT SECTIONS ===== */
+.content-section{max-width:1080px; margin:0 auto; padding:6rem 1.5rem 3rem;}
+.part-header{position:relative; margin-bottom:2.5rem; padding-bottom:1.5rem; border-bottom:1px solid var(--divider);}
+.part-number{font-family:'Uncial Antiqua',cursive; font-size:clamp(4.5rem,12vw,8rem); color:rgba(var(--gold-rgb),.14); position:absolute; top:-2.2rem; left:-.5rem; line-height:1; z-index:0; user-select:none;}
+.part-label{position:relative; z-index:1; font-size:.85rem; letter-spacing:.2em; text-transform:uppercase; color:var(--gold-light); margin-bottom:.4rem;}
+.part-title{position:relative; z-index:1; font-size:clamp(1.9rem,4vw,2.7rem);}
+.part-prof{position:relative; z-index:1; font-family:'Cormorant Garamond',serif; font-style:italic; color:var(--cream-soft); font-size:1rem; margin-top:.35rem;}
+
+.root-card{border-top:3px solid var(--gold); background:linear-gradient(160deg, rgba(var(--gold-rgb),.07), transparent 70%); padding:1.75rem 2rem; margin-bottom:2.75rem; border-radius:2px;}
+.root-card p:last-child{margin-bottom:0;}
+.root-card .root-kicker{font-size:.78rem; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); margin-bottom:.6rem; display:block;}
+
+.topic-card{display:grid; grid-template-columns:1fr 190px; gap:2.25rem; padding:2rem 0; border-bottom:1px solid var(--divider);}
+.topic-card:last-child{border-bottom:none;}
+.topic-body h3{font-size:1.5rem; margin-bottom:.9rem; color:var(--gold-light);}
+.topic-body .cols-2{columns:2; column-gap:2rem;}
+.topic-body ul{padding-left:1.2rem; margin:0 0 1rem;}
+.topic-body li{margin-bottom:.4rem;}
+.hl{border-left:3px solid var(--gold); background:rgba(var(--gold-rgb),.07); padding:.9rem 1.2rem; font-style:italic; margin:1.25rem 0; border-radius:0 3px 3px 0;}
+.hl b{font-style:normal; color:var(--gold-light);}
+.trap{border-left:3px solid var(--red); background:var(--red-bg); padding:.9rem 1.2rem; margin:1.25rem 0; border-radius:0 3px 3px 0; position:relative;}
+body.light-mode .trap{background:var(--red-bg);}
+.trap .trap-label{color:var(--red); font-weight:600; font-style:normal; display:block; margin-bottom:.3rem; font-family:'Cormorant SC',serif; letter-spacing:.03em;}
+.margin-note{position:sticky; top:120px; font-size:.86rem; font-style:italic; color:var(--cream-soft); border-left:1px solid var(--divider); padding-left:1rem; align-self:start; height:fit-content;}
+.mini-table{width:100%; border-collapse:collapse; margin:1.1rem 0; font-size:.94rem;}
+.mini-table th,.mini-table td{border:1px solid var(--divider); padding:.5rem .7rem; text-align:left;}
+.mini-table th{color:var(--gold-light); font-family:'Cormorant SC',serif; font-weight:600; background:rgba(var(--gold-rgb),.06);}
+
+@media(max-width:760px){
+  .topic-card{grid-template-columns:1fr;}
+  .margin-note{position:static; border-left:none; border-top:1px solid var(--divider); padding-left:0; padding-top:.75rem; margin-top:.5rem;}
+  .topic-body .cols-2{columns:1;}
+}
+
+/* ===== REVEAL ANIMATION ===== */
+.reveal{opacity:0; transform:translateY(26px); transition:opacity .7s ease, transform .7s ease;}
+.reveal.visible{opacity:1; transform:translateY(0);}
+@media(prefers-reduced-motion:reduce){
+  .reveal{opacity:1; transform:none; transition:none;}
+  .hero-symbol,.scroll-cue span.arrow{animation:none;}
+}
+
+/* ===== MIND MAP ===== */
+.mindmap-section{max-width:1080px; margin:0 auto; padding:6rem 1.5rem 3rem;}
+.mindmap-svg-wrap{max-width:760px; margin:0 auto 3rem; padding:1rem;}
+.mm-node-rect{fill:var(--bg2); stroke:var(--gold); stroke-width:1.4;}
+.mm-node-rect.crisis{stroke:var(--red);}
+.mm-node-title{font-family:'Cormorant SC',serif; font-size:19px; fill:var(--cream); font-weight:600;}
+.mm-node-sub{font-family:'Cormorant Garamond',serif; font-style:italic; font-size:13px; fill:var(--cream-soft);}
+.mm-node-tag{font-family:'Cormorant Garamond',serif; font-size:10.5px; letter-spacing:.08em; fill:var(--gold);}
+.mm-node-tag.crisis{fill:var(--red);}
+.mm-connector{stroke:var(--gold); stroke-width:1.3; stroke-dasharray:4 5; fill:none; opacity:.6;}
+.mm-connector.crisis{stroke:var(--red);}
+.mm-central-text{font-family:'Cormorant SC',serif; fill:var(--cream); font-size:23px; font-weight:600;}
+.mm-pulse{animation:mmBreathe 4.5s ease-in-out infinite;}
+@keyframes mmBreathe{0%,100%{opacity:.55;}50%{opacity:1;}}
+@media(prefers-reduced-motion:reduce){.mm-pulse{animation:none;}}
+
+.chains{max-width:760px; margin:0 auto;}
+.chain{border:1px solid var(--divider); border-radius:4px; margin-bottom:.9rem; overflow:hidden; background:rgba(var(--gold-rgb),.02);}
+.chain-header{width:100%; display:flex; align-items:center; gap:1rem; background:none; border:none; cursor:pointer; padding:1.1rem 1.4rem; text-align:left; color:var(--cream); font-family:'Cormorant SC',serif; font-size:1.08rem;}
+.chain-num{font-family:'Uncial Antiqua',cursive; color:var(--gold); font-size:1.3rem; flex-shrink:0;}
+.chain-title{flex:1;}
+.chain-icon{font-size:1.3rem; color:var(--gold-light); transition:transform .3s ease; flex-shrink:0;}
+.chain.open .chain-icon{transform:rotate(45deg);}
+.chain-body{max-height:0; overflow:hidden; transition:max-height .45s ease;}
+.chain-body-inner{padding:0 1.4rem 1.4rem 3.1rem;}
+.chain-steps{list-style:none; padding:0; margin:0; position:relative;}
+.chain-steps li{position:relative; padding:0 0 1rem 1.6rem; font-size:.96rem;}
+.chain-steps li::before{content:'→'; position:absolute; left:0; color:var(--gold);}
+.chain-steps li:last-child{padding-bottom:0; color:var(--gold-light); font-style:italic;}
+
+/* ===== CONCEPT GRID ===== */
+.concept-grid{max-width:1080px; margin:0 auto; padding:2rem 1.5rem 5rem; display:grid; grid-template-columns:repeat(3,1fr); gap:1.4rem;}
+@media(max-width:760px){.concept-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:460px){.concept-grid{grid-template-columns:1fr;}}
+.concept-card{background:var(--bg2); border:1px solid var(--divider); border-radius:4px; padding:1.5rem 1.4rem; position:relative; overflow:hidden; transition:transform .25s ease, box-shadow .25s ease;}
+.concept-card:hover{transform:translateY(-3px); box-shadow:0 10px 24px var(--shadow);}
+.concept-card::after{content:''; position:absolute; left:0; right:0; bottom:0; height:3px; background:linear-gradient(90deg, transparent, var(--gold), transparent);}
+.concept-icon{font-size:26px; display:block; margin-bottom:.7rem;}
+.concept-label{font-family:'Cormorant SC',serif; font-size:1.15rem; color:var(--gold-light); margin-bottom:.4rem; display:block;}
+.concept-text{font-size:.92rem; color:var(--cream-soft); margin:0; line-height:1.6;}
+
+/* ===== SIMULADO ===== */
+.simulado-section{max-width:1080px; margin:0 auto; padding:2rem 1.5rem 6rem;}
+.sim-sources{display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin-bottom:3rem;}
+@media(max-width:760px){.sim-sources{grid-template-columns:1fr;}}
+.source-card{background:var(--bg2); border:1px solid var(--divider); border-radius:4px; padding:1.5rem;}
+.source-label{font-size:.75rem; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); margin-bottom:.8rem; display:block;}
+.source-card p{font-size:.95rem; color:var(--text);}
+.source-card svg{width:100%; height:auto;}
+.sim-q{border:1px solid var(--divider); border-radius:4px; margin-bottom:1rem; background:rgba(var(--gold-rgb),.02); overflow:hidden;}
+.sim-q-header{width:100%; text-align:left; background:none; border:none; cursor:pointer; padding:1.2rem 1.4rem; display:flex; flex-direction:column; gap:.6rem;}
+.sim-q-badges{display:flex; gap:.4rem; flex-wrap:wrap;}
+.badge{font-size:.68rem; letter-spacing:.06em; text-transform:uppercase; padding:.22rem .6rem; border-radius:12px; border:1px solid var(--divider); color:var(--cream-soft);}
+.sim-q-toprow{display:flex; align-items:flex-start; justify-content:space-between; gap:1rem;}
+.sim-q-title{font-family:'Cormorant Garamond',serif; font-size:1.08rem; color:var(--cream); flex:1;}
+.sim-q-icon{font-size:1.2rem; color:var(--gold-light); flex-shrink:0; transition:transform .3s ease;}
+.sim-q.open .sim-q-icon{transform:rotate(45deg);}
+.sim-q-body{max-height:0; overflow:hidden; transition:max-height .5s ease;}
+.sim-q-body-inner{padding:0 1.4rem 1.5rem;}
+.sim-q-block{margin-top:1rem;}
+.sim-q-block-label{font-family:'Cormorant SC',serif; color:var(--gold-light); font-size:.95rem; letter-spacing:.03em; display:block; margin-bottom:.4rem;}
+.sim-q-block p, .sim-q-block li{font-size:.92rem;}
+
+/* ===== FOOTER ===== */
+.site-footer{max-width:900px; margin:0 auto; padding:4rem 1.5rem 8rem; text-align:center;}
+.footer-symbol{font-family:'Uncial Antiqua',cursive; color:var(--gold); font-size:1.4rem; letter-spacing:.6em; padding-left:.6em; margin-bottom:2.5rem;}
+.credits-box{border:1px solid var(--divider); border-radius:4px; padding:1.75rem; max-width:360px; margin:0 auto 2.5rem; background:rgba(var(--gold-rgb),.04);}
+.credits-box .fp{font-size:.75rem; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); margin-bottom:.6rem;}
+.credits-box .name{font-family:'Cormorant SC',serif; font-size:1.6rem; color:var(--cream); margin-bottom:.4rem;}
+.credits-box a{font-style:italic; text-decoration:none; border-bottom:1px solid var(--divider);}
+.credits-box a:hover{border-bottom-color:var(--gold-light);}
+.footer-cols{display:flex; justify-content:center; gap:3rem; flex-wrap:wrap; font-size:.88rem; color:var(--cream-soft); margin-bottom:2.5rem;}
+.footer-cols .col{max-width:260px;}
+.footer-cols .col-title{color:var(--gold); font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; display:block; margin-bottom:.5rem;}
+.footer-cols .col p{margin-bottom:.2rem; font-size:.88rem;}
+.footer-final{font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--cream-soft); border-top:1px solid var(--divider); padding-top:1.5rem;}
+
+/* ===== MODE BUTTON ===== */
+.mode-btn{position:fixed; bottom:1.5rem; right:1.5rem; width:50px; height:50px; border-radius:50%; border:1px solid var(--divider); background:rgba(var(--bg-rgb,8,6,4),.5); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); background:rgba(15,12,8,.55); display:flex; align-items:center; justify-content:center; font-size:1.3rem; cursor:pointer; z-index:900; transition:transform .25s ease, box-shadow .25s ease;}
+body.light-mode .mode-btn{background:rgba(245,240,232,.6);}
+.mode-btn:hover{transform:scale(1.1); box-shadow:0 0 18px rgba(var(--gold-rgb),.4);}
+
+/* ===== ALT PANEL (RESUMÃO RÁPIDO) — base reset, full styles appended below ===== */
+#panel-resumo{font-family:'Nunito',sans-serif;}
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<nav class="tabbar">
+  <button class="tab-btn tab-dark active" id="tabGuia" onclick="switchTab('guia')">📖 Guia de Prova</button>
+  <button class="tab-btn tab-light" id="tabResumo" onclick="switchTab('resumo')">⚡ Resumão Rápido</button>
+  <span class="tab-chip">@marco_polo_ofc</span>
+</nav>
+
+<nav class="subnav" id="subnav">
+  <div class="nav-links">
+    <a href="#inicio" class="nav-link" data-target="inicio">Início</a>
+    <a href="#filosofia" class="nav-link" data-target="filosofia">Filosofia</a>
+    <a href="#sociologia" class="nav-link" data-target="sociologia">Sociologia</a>
+    <a href="#geografia" class="nav-link" data-target="geografia">Geografia</a>
+    <a href="#mapa-mental" class="nav-link" data-target="mapa-mental">Mapa Mental</a>
+    <a href="#simulado" class="nav-link" data-target="simulado">Simulado</a>
+  </div>
+</nav>
+
+<!-- ============================================================ -->
+<!-- PANEL 1 — GUIA DE PROVA (completo)                             -->
+<!-- ============================================================ -->
+<div class="panel active" id="panel-guia">
+
+  <header class="hero" id="inicio">
+    <div class="hero-symbol">QED</div>
+    <div class="hero-eyebrow">Guia de Prova · Ciências Humanas · Prof. André Soares dos Santos, Profa. Elita Ribeiro &amp; Prof. Ricardo Yoshiyuki Nukui</div>
+    <h1 class="hero-title">Lógica, Sociedade<br>&amp; Geopolítica</h1>
+    <p class="hero-subtitle">Formação do pensamento e a ordem mundial contemporânea — Filosofia, Sociologia e Geografia reunidas para a prova trimestral.</p>
+    <div class="hero-meta">
+      <span class="meta-tag">3º Trimestre</span>
+      <span class="meta-tag">Objetiva &amp; Dissertativa</span>
+      <span class="meta-tag">3 Disciplinas Integradas</span>
+    </div>
+    <div class="scroll-cue"><span>Deslize</span><span class="arrow">↓</span></div>
+  </header>
+
+  <!-- ======================= PARTE I — FILOSOFIA ======================= -->
+  <section class="content-section" id="filosofia">
+    <div class="part-header reveal">
+      <span class="part-number">I</span>
+      <span class="part-label">Parte I · Filosofia</span>
+      <h2 class="part-title">Lógica Formal e o Silogismo Aristotélico</h2>
+      <p class="part-prof">Prof. André Soares dos Santos</p>
+    </div>
+
+    <div class="root-card reveal">
+      <span class="root-kicker">Contexto geral</span>
+      <p>A Lógica Formal foi sistematizada por Aristóteles na Antiguidade, reunida em obras conhecidas como <b>Organon</b>. Ela não julga o conteúdo prático (material) de um argumento, mas apenas a sua <b>forma</b> — a estrutura que liga premissas a uma conclusão. O objetivo é estabelecer regras que garantam um raciocínio correto e válido, independentemente do assunto tratado.</p>
+    </div>
+
+    <div class="topic-card reveal">
+      <div class="topic-body">
+        <h3>Proposições Categóricas</h3>
+        <p>O raciocínio lógico nasce de juízos (proposições) que conectam um <b>Sujeito</b> a um <b>Predicado</b>. Toda proposição categórica é classificada em dois eixos: <b>Qualidade</b> (Afirmativa ou Negativa) e <b>Quantidade</b> (Universal ou Particular). Dessa combinação nascem quatro tipos, identificados por letras:</p>
+        <table class="mini-table">
+          <tr><th>Letra</th><th>Nome</th><th>Quantidade</th><th>Qualidade</th><th>Exemplo</th></tr>
+          <tr><td>A</td><td>Universal Afirmativa</td><td>Todo</td><td>Afirmativa</td><td>Todo S é P</td></tr>
+          <tr><td>E</td><td>Universal Negativa</td><td>Nenhum</td><td>Negativa</td><td>Nenhum S é P</td></tr>
+          <tr><td>I</td><td>Particular Afirmativa</td><td>Algum</td><td>Afirmativa</td><td>Algum S é P</td></tr>
+          <tr><td>O</td><td>Particular Negativa</td><td>Algum não</td><td>Negativa</td><td>Algum S não é P</td></tr>
+        </table>
+        <div class="hl"><b>Força das proposições:</b> universais (A/E) são mais fortes que particulares (I/O); afirmativas são mais fortes que negativas. Essa hierarquia é a base das regras de validade mais adiante.</div>
+      </div>
+      <div class="margin-note">A sigla A-E-I-O vem do latim <i>AffIrmo</i> (afirmo) e <i>nEgO</i> (nego) — mnemônico clássico para lembrar qual letra é afirmativa e qual é negativa.</div>
+    </div>
+
+    <div class="topic-card reveal">
+      <div class="topic-body">
+        <h3>O Silogismo</h3>
+        <p>É o modelo perfeito de raciocínio dedutivo criado por Aristóteles: um argumento composto por exatamente <b>três proposições</b>.</p>
+        <ul>
+          <li><b>Premissa Maior</b> — contém uma verdade universal e o termo maior (predicado da conclusão).</li>
+          <li><b>Premissa Menor</b> — aplica essa verdade a um caso específico e contém o termo menor (sujeito da conclusão).</li>
+          <li><b>Conclusão</b> — consequência lógica e necessária, derivada puramente das premissas.</li>
+        </ul>
+        <div class="hl">Exemplo clássico e válido: <i>"Todo homem é mortal. Sócrates é homem. Logo, Sócrates é mortal."</i></div>
+      </div>
+      <div class="margin-note">Decore este exemplo — ele é o "gabarito mental" para testar rapidamente se um silogismo novo tem a mesma forma correta.</div>
+    </div>
+
+    <div class="topic-card reveal">
+      <div class="topic-body">
+        <h3>A Mecânica dos Termos</h3>
+        <p>Todo silogismo possui exatamente três termos:</p>
+        <ul>
+          <li><b>Termo Maior</b> — aparece na premissa maior e no predicado da conclusão.</li>
+          <li><b>Termo Menor</b> — aparece na premissa menor e no sujeito da conclusão.</li>
+          <li><b>Termo Médio</b> — o elo de ligação: aparece nas duas premissas, conectando-as.</li>
+        </ul>
+        <div class="trap"><span class="trap-label">⚠ Armadilha clássica</span>O Termo Médio conecta as premissas mas <b>nunca pode aparecer na conclusão</b>. Questões de prova frequentemente inserem o termo médio na conclusão para testar se o aluno percebe o erro estrutural.</div>
+      </div>
+      <div class="margin-note">Truque rápido: risque o termo que se repete nas duas premissas — se ele reaparecer na conclusão que você escreveu, o silogismo está errado.</div>
+    </div>
+
+    <div class="topic-card reveal">
+      <div class="topic-body">
+        <h3>Verdade × Validade</h3>
+        <p>Este é o pilar da lógica formal:</p>
+        <ul>
+          <li><b>Verdade</b> — refere-se ao mundo real: se a proposição corresponde aos fatos materiais.</li>
+          <li><b>Validade</b> — refere-se à obediência à estrutura lógica, independente do conteúdo.</li>
+        </ul>
+        <div class="hl">Um silogismo pode ser <b>estruturalmente válido</b> mesmo com premissas <b>falsas</b>: <i>"Todo alienígena é verde. João é alienígena. Logo, João é verde."</i> — falso no mundo real, mas perfeitamente válido na forma.</div>
+      </div>
+      <div class="margin-note">Essa é a pegunderline mais cobrada da unidade: prova pode pedir para você julgar a <i>validade</i> de um argumento com premissas absurdas — não se distraia com o conteúdo.</div>
+    </div>
+
+    <div class="topic-card reveal">
+      <div class="topic-body">
+        <h3>Regras de Validade</h3>
+        <div class="cols-2">
+          <ul>
+            <li>Só pode haver três termos — um quarto termo torna o silogismo inválido.</li>
+            <li>Nenhum termo pode ser total (distribuído) na conclusão se não for total na premissa.</li>
+            <li>O termo médio nunca aparece na conclusão.</li>
+            <li>O termo médio deve ser total pelo menos uma vez.</li>
+          </ul>
+          <ul>
+            <li>De duas premissas negativas, nada se conclui.</li>
+            <li>De duas premissas particulares, nada resulta.</li>
+            <li>De duas afirmativas não se conclui uma negativa.</li>
+            <li>A conclusão sempre segue a premissa mais fraca (particular ou negativa).</li>
+          </ul>
+        </div>
+        <div class="trap"><span class="trap-label">⚠ Exemplo inválido (regra do termo médio)</span><i>"Algum sapo não é cão. Todo cão é doméstico. Logo, algum sapo não é doméstico."</i> — o encadeamento parece natural, mas viola a regra de distribuição do termo médio. Serve de treino: encontre o erro antes de olhar o gabarito comentado no Simulado.</div>
+      </div>
+      <div class="margin-note">As 8 regras raramente caem todas juntas — a prova costuma isolar 1 ou 2 por questão. Priorize as regras do termo médio e das premissas negativas/particulares, que são as mais recorrentes.</div>
+    </div>
+  </section>
+
+  <!-- ======================= PARTE II — SOCIOLOGIA ======================= -->
+  <section class="content-section" id="sociologia">
+    <div class="part-header reveal">
+      <span class="part-number">II</span>
+      <span class="part-label">Parte II · Sociologia</span>
+      <h2 class="part-title">Estrutura Social, Trabalho e Dispositivos de Poder</h2>
+      <p class="part-prof">Profa. Elita Ribeiro</p>
+    </div>
+
+    <div class="root-card reveal">
+      <span class="root-kicker">Contexto geral</span>
+      <p>Compreender a sociedade moderna passa por entender como o trabalho organiza a vida coletiva e como o poder atravessa as relações sociais. O conteúdo se apoia em três pensadores basilares: <b>Karl Marx</b>, <b>Émile Durkheim</b> e <b>Michel Foucault</b> — cada um com uma chave de leitura diferente para a mesma sociedade capitalista.</p>
+    </div>
+
+    <div class="topic-card reveal">
+      <div class="topic-body">
+        <h3>Karl Marx — Materialismo Histórico</h3>
+        <ul>
+          <li><b>Estrutura e Superestrutura</b> — a sociedade é moldada pela base econômica (forças produtivas + relações de produção); leis, Estado, religião e ideologia (superestrutura) existem para manter e justificar o poder da classe dominante.</li>
+          <li><b>Mais-valia</b> — o tempo de trabalho não pago: o trabalhador produz mais valor do que recebe em salário, e esse excedente vira lucro do capitalista. Pode ser <b>Absoluta</b> (aumento da jornada) ou <b>Relativa</b> (aumento da produtividade via tecnologia).</li>
+          <li><b>Alienação e Fetichismo</b> — o trabalhador é alienado porque não domina o processo produtivo, não possui os meios de produção, não fica com o produto final e se desumaniza no processo. As mercadorias parecem ganhar "vida própria" (fetichismo), mascarando a exploração humana por trás delas.</li>
+        </ul>
+        <div class="hl">Memorize os <b>quatro</b> aspectos da alienação — provas costumam pedir para reconhecer qual deles aparece em um trecho ou situação descrita.</div>
+      </div>
+      <div class="margin-note">Mais-valia absoluta = mais horas. Mais-valia relativa = mais tecnologia/produtividade nas mesmas horas. Não troque uma pela outra.</div>
+    </div>
+
+    <div class="topic-card reveal">
+      <div class="topic-body">
+        <h3>Émile Durkheim — Fato Social e Coesão</h3>
+        <p><b>Fato Social</b>: modos de agir, pensar e sentir exteriores ao indivíduo, coercitivos (impõem punição se descumpridos) e gerais na sociedade. Frase-chave: <i>"tratar os fatos sociais como coisas."</i> Exemplos: língua, direito, religião, moda, costumes, moeda.</p>
+        <p>Para Durkheim, a divisão do trabalho social tem função <b>moral</b>, não apenas econômica — e é ela que explica a passagem de um tipo de sociedade para outro:</p>
+        <table class="mini-table">
+          <tr><th>Aspecto</th><th>Solidariedade Mecânica</th><th>Solidariedade Orgânica</th></tr>
+          <tr><td>Base da coesão</td><td>Semelhança entre indivíduos</td><td>Diferença + interdependência</td></tr>
+          <tr><td>Sociedade</td><td>Tradicionais / simples</td><td>Modernas / complexas</td></tr>
+          <tr><td>Consciência coletiva</td><td>Muito forte</td><td>Mais fraca</td></tr>
+          <tr><td>Divisão do trabalho</td><td>Pouca ou nenhuma</td><td>Alta (especialização)</td></tr>
+          <tr><td>Direito</td><td>Repressivo</td><td>Restitutivo</td></tr>
+        </table>
+        <div class="trap"><span class="trap-label">⚠ Armadilha clássica</span>"Mecânica" <b>não</b> significa industrial ou "cheia de máquinas" — é exatamente o oposto: a sociedade <b>tradicional</b>, coesa pela semelhança entre seus membros. Essa troca é a confusão mais comum em prova.</div>
+        <p>Quando a integração entre as partes falha, surge a <b>Anomia</b>: uma crise marcada pela ausência de regras claras.</p>
+      </div>
+      <div class="margin-note">Pense em "órgãos do corpo" para lembrar da solidariedade orgânica: cada órgão é diferente e especializado, mas todos dependem uns dos outros para o corpo funcionar.</div>
+    </div>
+
+    <div class="topic-card reveal">
+      <div class="topic-body">
+        <h3>Michel Foucault — Microfísica do Poder</h3>
+        <ul>
+          <li><b>Poder descentralizado</b> — Foucault rompe com a ideia de que o poder está apenas no Estado. É uma rede difusa (microfísica) que permeia famílias, escolas, hospitais e prisões: onde há relação social, há poder <i>e</i> resistência.</li>
+          <li><b>Sociedade Disciplinar e Panoptismo</b> — instituições modernas (escola, fábrica, prisão) adestram os corpos, tornando-os dóceis e produtivos (anátomo-política). O <b>Panóptico</b> — modelo arquitetônico de prisão com vigilância central — é a metáfora da vigilância invisível e constante, que faz o indivíduo vigiar a si mesmo (interiorização da norma).</li>
+          <li><b>Biopoder e Biopolítica</b> — na modernidade, o poder não apenas pune ou mata: ele passa a administrar a vida biológica das populações (natalidade, campanhas de vacinação, expectativa de vida, saneamento).</li>
+        </ul>
+        <div class="hl">Conexão contemporânea: do panóptico ao algoritmo — as formas de vigilância mudaram de suporte (câmeras, dados, redes sociais, controle no ambiente de trabalho), mas a lógica de autovigilância descrita por Foucault continua atual.</div>
+      </div>
+      <div class="margin-note">Panoptismo não exige um vigia observando o tempo todo — a eficácia está em nunca se saber <i>se</i> alguém está observando. É essa incerteza que disciplina.</div>
+    </div>
+  </section>
+
+  <!-- ======================= PARTE III — GEOGRAFIA ======================= -->
+  <section class="content-section" id="geografia">
+    <div class="part-header reveal">
+      <span class="part-number">III</span>
+      <span class="part-label">Parte III · Geografia</span>
+      <h2 class="part-title">Desenvolvimento, Globalização e Conflitos Armados</h2>
+      <p class="part-prof">Prof. Ricardo Yoshiyuki Nukui</p>
+    </div>
+
+    <div class="root-card reveal">
+      <span class="root-kicker">Contexto geral</span>
+      <p>A ordem geopolítica contemporânea é lida a partir de três eixos que se retroalimentam: como se mede e classifica o <b>desenvolvimento</b> das nações, como a <b>globalização</b> organiza fluxos de capital, mercadorias e informação pelo mundo, e como tudo isso se relaciona com os <b>conflitos armados</b> que marcam o cenário internacional hoje.</p>
+    </div>
+
+    <div class="topic-card reveal">
+      <div class="topic-body">
+        <h3>Classificação dos Países e Indicadores</h3>
+        <p>Durante a Guerra Fria (1947–91), o mundo era dividido em 1º Mundo (capitalistas desenvolvidos), 2º Mundo (socialistas) e 3º Mundo (capitalistas subdesenvolvidos). Com o fim da Guerra Fria, passou-se à classificação atual: <b>desenvolvidos</b>, <b>em desenvolvimento/emergentes</b> e <b>subdesenvolvidos</b> — categoria concentrada sobretudo na América Latina, África Subsaariana, Sul da Ásia e Sudeste Asiático.</p>
+        <ul>
+          <li><b>IDH</b> (Índice de Desenvolvimento Humano) — criado pela ONU em 1990. Combina três pilares: saúde (expectativa de vida), educação (anos de escolaridade adultos e esperados) e renda (PIB per capita). Varia de 0 a 1.</li>
+          <li><b>Coeficiente de Gini</b> — mede a concentração de renda e terras, também de 0 a 1. Quanto mais perto de 1, maior a disparidade social.</li>
+        </ul>
+        <div class="trap"><span class="trap-label">⚠ Armadilha clássica</span>O IDH é uma <b>média</b> — um país pode ter IDH razoável e, ainda assim, esconder desigualdade profunda. É justamente o Gini elevado que revela essa distorção e "corrige" a leitura otimista que o IDH sozinho pode sugerir.</div>
+      </div>
+      <div class="margin-note">Sempre que a questão citar IDH <i>e</i> Gini juntos, ela está testando se você percebe que um índice complementa (e desmente) o outro.</div>
+    </div>
+
+    <div class="topic-card reveal">
+      <div class="topic-body">
+        <h3>Metas Globais e Obstáculos ao Desenvolvimento</h3>
+        <p>Em 2000, a ONU lançou os <b>Objetivos de Desenvolvimento do Milênio (ODM)</b>, com metas até 2015. Hoje vigoram os <b>Objetivos de Desenvolvimento Sustentável (ODS)</b>: 17 metas até 2030, incorporando a dimensão ambiental ao conceito de <b>desenvolvimento sustentável</b>, cunhado pela Comissão Brundtland em 1987 como aquele que atende às necessidades do presente sem comprometer as gerações futuras.</p>
+        <p>Dois obstáculos recorrentes ao desenvolvimento:</p>
+        <ul>
+          <li><b>Corrupção</b> — dinheiro público desviado é frequentemente remetido a <b>Paraísos Fiscais</b> (territórios de tributação baixa ou nula e sigilo financeiro).</li>
+          <li><b>Guerras civis</b> — em partes da África, guerrilhas financiam armamento com o contrabando de minerais ("diamantes de sangue"). O <b>Certificado Kimberley</b> tenta rastrear a origem pacífica dos diamantes brutos para conter esse financiamento.</li>
+        </ul>
+      </div>
+      <div class="margin-note">Brundtland (1987) → ODM (2000, metas 2015) → ODS (metas 2030). A ordem cronológica desses três marcos é um clássico de questão objetiva.</div>
+    </div>
+
+    <div class="topic-card reveal">
+      <div class="topic-body">
+        <h3>Globalização: Expansão e Redes</h3>
+        <p>A globalização é frequentemente ligada às <b>Grandes Navegações</b> (séc. XV–XVI). Ganhou novo impulso no pós-Segunda Guerra, com a instalação de multinacionais em países periféricos, acelerou nos anos 1980 com governos neoliberais (privatizações, abertura comercial) e se consolidou nos anos 1990, com a derrocada do socialismo.</p>
+        <p>O espaço global é lido pela dupla <b>Fixos</b> (objetos georreferenciados: portos, cidades, usinas, fazendas) e <b>Fluxos</b> (circulação de capitais, mercadorias, informações, pessoas). Juntos formam redes, cujos grandes nós são as <b>Cidades Globais</b>.</p>
+        <div class="hl">Exemplo clássico: Frankfurt sedia o Banco Central Europeu sem ser capital nem a cidade mais populosa da Alemanha — prova de que o poder de uma cidade global vem da atração e difusão de fluxos, não do tamanho ou status político.</div>
+      </div>
+      <div class="margin-note">Toda vez que a questão pedir um exemplo de "cidade global que não é capital", Frankfurt é a resposta mais cobrada — guarde esse nome.</div>
+    </div>
+
+    <div class="topic-card reveal">
+      <div class="topic-body">
+        <h3>Capitais, Informação e DIT</h3>
+        <p>Os capitais que circulam pelo mundo podem ser <b>produtivos</b> (investimentos de longo prazo de multinacionais) ou <b>especulativos</b> (dinheiro volátil investido em ações e dívida pública — países emergentes pagam juros mais altos por serem vistos como mais arriscados).</p>
+        <p>As informações circulam por cabos de fibra óptica, data centers e satélites. O caso <b>Snowden</b> (2013), sobre espionagem da NSA, expôs riscos dessa infraestrutura e impulsionou leis de proteção como a <b>LGPD</b> no Brasil.</p>
+        <p>A <b>Divisão Internacional do Trabalho (DIT)</b> atual mantém um padrão desigual: países desenvolvidos exportam manufaturados, tecnologia e capital; países emergentes exportam <b>commodities</b> (produtos básicos e semimanufaturados).</p>
+        <div class="trap"><span class="trap-label">⚠ Passivos socioambientais — decore os nomes</span>Rompimento de barragens em <b>Mariana</b> e <b>Brumadinho</b> (MG); contaminação em <b>Barcarena</b> (PA) pela Hydro Alunorte; afundamento do solo em <b>Maceió</b> (AL) pela exploração de sal-gema. São exemplos recorrentes de como a exportação de commodities gera passivos socioambientais internos.</div>
+      </div>
+      <div class="margin-note">Capital produtivo = fábrica nova. Capital especulativo = dinheiro que entra e sai da bolsa rapidamente. A diferença de volatilidade é o que a prova costuma testar.</div>
+    </div>
+
+    <div class="topic-card reveal">
+      <div class="topic-body">
+        <h3>Conflitos: Europa e Oriente Médio</h3>
+        <p>Na Europa, a expansão territorial nazista e a tese da raça ariana motivaram a Segunda Guerra Mundial; hoje, o neonazismo e partidos nacionalistas anti-imigração — como o <b>AfD</b> (Alternativa para a Alemanha) — mantêm essas tensões vivas.</p>
+        <p><b>Povo Curdo</b>: maior população apátrida do mundo (entre 25 e 35 milhões), dividida entre Turquia (onde atua o grupo armado PKK), Síria, Iraque e Irã. Ficou sem território reconhecido após o <b>Tratado de Lausanne (1923)</b>.</p>
+        <p><b>Questão Palestina</b> — cronologia essencial:</p>
+        <ul>
+          <li>Fim do séc. XIX — sionismo (movimento pela criação de um Estado judeu).</li>
+          <li>1947 — ONU propõe a partilha do território em dois Estados.</li>
+          <li>1948 — criação do Estado de Israel, rejeitada pelos países árabes.</li>
+          <li>1967 — Guerra dos Seis Dias amplia o território israelense (Sinai e Colinas de Golã).</li>
+          <li>Out. 2023 — ataque do Hamas deflagra invasão israelense em Gaza; evacuação civil em Rafah; África do Sul aciona o Tribunal Penal Internacional acusando Israel de genocídio.</li>
+        </ul>
+      </div>
+      <div class="margin-note">Curdos e Tratado de Lausanne (1923) sempre andam juntos em prova — memorize essa dupla de nome + data.</div>
+    </div>
+
+    <div class="topic-card reveal">
+      <div class="topic-body">
+        <h3>Conflitos: África</h3>
+        <ul>
+          <li><b>Sudão</b> — conflito em Darfur (desde 2003, por desigualdade regional) e separação do Sudão do Sul (2011, de maioria cristã/animista), com partilha das reservas de petróleo da região.</li>
+          <li><b>Etiópia</b> — disputa na região do Tigré entre o governo central e a minoria tigrínia.</li>
+          <li><b>República Democrática do Congo</b> — ofensivas do grupo armado <b>M23</b> (formado por membros da etnia tutsi) na Província de Kivu do Norte, em confronto com extremistas hutus refugiados.</li>
+        </ul>
+        <div class="hl">Fio condutor: a globalização intensifica desigualdades e facilita o fluxo de armas e capitais ilícitos, dando repercussão mundial a conflitos locais — ao mesmo tempo em que organizações internacionais (ONU, TPI) tentam mediá-los, com resultados limitados.</div>
+      </div>
+      <div class="margin-note">RDC → M23 → tutsi vs. hutu → Kivu do Norte. Encadeie esses quatro elementos na ordem para não confundir com o conflito do Tigré, na Etiópia.</div>
+    </div>
+  </section>
+
+  <!-- ======================= MAPA MENTAL ======================= -->
+  <section class="mindmap-section" id="mapa-mental">
+    <div class="part-header reveal">
+      <span class="part-label">Síntese Visual</span>
+      <h2 class="part-title">Mapa Mental</h2>
+    </div>
+
+    <div class="mindmap-svg-wrap reveal">
+      <svg viewBox="0 0 800 700" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mapa mental conectando Filosofia, Sociologia e Geografia ao redor do tema central Lógica, Sociedade e Geopolítica">
+        <defs>
+          <filter id="goldGlow" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur stdDeviation="7" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <filter id="redGlow" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur stdDeviation="6" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <marker id="arrowGold" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="var(--gold)"/></marker>
+          <marker id="arrowRed" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="var(--red)"/></marker>
+        </defs>
+
+        <!-- connectors -->
+        <g>
+          <line class="mm-connector" x1="400" y1="265" x2="400" y2="188" marker-end="url(#arrowGold)"/>
+          <line class="mm-connector" x1="474" y1="308" x2="541" y2="269" marker-end="url(#arrowGold)"/>
+          <line class="mm-connector" x1="474" y1="392" x2="541" y2="431" marker-end="url(#arrowGold)"/>
+          <line class="mm-connector" x1="400" y1="435" x2="400" y2="512" marker-end="url(#arrowGold)"/>
+          <line class="mm-connector" x1="326" y1="392" x2="259" y2="431" marker-end="url(#arrowGold)"/>
+          <line class="mm-connector crisis" x1="326" y1="308" x2="259" y2="269" marker-end="url(#arrowRed)"/>
+        </g>
+
+        <!-- nodes -->
+        <g>
+          <!-- N1 Silogismo -->
+          <rect class="mm-node-rect" x="310" y="47" width="180" height="86" rx="4"/>
+          <rect x="310" y="47" width="180" height="5" fill="var(--gold)"/>
+          <text class="mm-node-tag" x="330" y="72">FILOSOFIA</text>
+          <text class="mm-node-title" x="330" y="95">Silogismo</text>
+          <text class="mm-node-sub" x="330" y="115">Termos &amp; validade</text>
+
+          <!-- N2 Verdade x Validade -->
+          <rect class="mm-node-rect" x="535" y="177" width="180" height="86" rx="4"/>
+          <rect x="535" y="177" width="180" height="5" fill="var(--gold)"/>
+          <text class="mm-node-tag" x="555" y="202">FILOSOFIA</text>
+          <text class="mm-node-title" x="555" y="225">Verdade × Validade</text>
+          <text class="mm-node-sub" x="555" y="245">Forma vs. conteúdo</text>
+
+          <!-- N3 Fato Social -->
+          <rect class="mm-node-rect" x="535" y="437" width="180" height="86" rx="4"/>
+          <rect x="535" y="437" width="180" height="5" fill="var(--gold)"/>
+          <text class="mm-node-tag" x="555" y="462">SOCIOLOGIA</text>
+          <text class="mm-node-title" x="555" y="485">Fato Social</text>
+          <text class="mm-node-sub" x="555" y="505">Durkheim &amp; coesão</text>
+
+          <!-- N4 Poder e Trabalho -->
+          <rect class="mm-node-rect" x="310" y="567" width="180" height="86" rx="4"/>
+          <rect x="310" y="567" width="180" height="5" fill="var(--gold)"/>
+          <text class="mm-node-tag" x="330" y="592">SOCIOLOGIA</text>
+          <text class="mm-node-title" x="330" y="615">Poder &amp; Trabalho</text>
+          <text class="mm-node-sub" x="330" y="635">Marx &amp; Foucault</text>
+
+          <!-- N5 Globalização -->
+          <rect class="mm-node-rect" x="85" y="437" width="180" height="86" rx="4"/>
+          <rect x="85" y="437" width="180" height="5" fill="var(--gold)"/>
+          <text class="mm-node-tag" x="105" y="462">GEOGRAFIA</text>
+          <text class="mm-node-title" x="105" y="485">Globalização</text>
+          <text class="mm-node-sub" x="105" y="505">Fixos, fluxos &amp; DIT</text>
+
+          <!-- N6 Conflitos (crisis) -->
+          <rect class="mm-node-rect crisis" x="85" y="177" width="180" height="86" rx="4" filter="url(#redGlow)"/>
+          <rect x="85" y="177" width="180" height="5" fill="var(--red)"/>
+          <text class="mm-node-tag crisis" x="105" y="202">GEOGRAFIA</text>
+          <text class="mm-node-title" x="105" y="225">Conflitos Armados</text>
+          <text class="mm-node-sub" x="105" y="245">Crises geopolíticas</text>
+        </g>
+
+        <!-- central node -->
+        <g class="mm-pulse" filter="url(#goldGlow)">
+          <circle cx="400" cy="350" r="78" fill="var(--bg2)" stroke="var(--gold)" stroke-width="2"/>
+          <circle cx="400" cy="350" r="64" fill="none" stroke="var(--gold-dark)" stroke-width="1"/>
+        </g>
+        <text class="mm-central-text" x="400" y="343" text-anchor="middle">Lógica, Sociedade</text>
+        <text class="mm-central-text" x="400" y="368" text-anchor="middle">&amp; Geopolítica</text>
+      </svg>
+    </div>
+
+    <div class="chains">
+      <div class="chain reveal" id="chain-c1">
+        <button class="chain-header" onclick="toggleChain('c1')" aria-expanded="false">
+          <span class="chain-num">I</span>
+          <span class="chain-title">Do Silogismo Perfeito ao Erro de Prova</span>
+          <span class="chain-icon">+</span>
+        </button>
+        <div class="chain-body" id="c1-body">
+          <div class="chain-body-inner">
+            <ol class="chain-steps">
+              <li>Premissas parecem corretas e bem encadeadas</li>
+              <li>A forma lógica é testada contra as 8 regras do silogismo</li>
+              <li>Termo médio mal distribuído ou regra de negação/particularidade violada</li>
+              <li>Conclusão é logicamente inválida, mesmo "soando" certa</li>
+              <li>Resultado: a pegadinha clássica de vestibular sobre silogismos</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="chain reveal" id="chain-c2">
+        <button class="chain-header" onclick="toggleChain('c2')" aria-expanded="false">
+          <span class="chain-num">II</span>
+          <span class="chain-title">Da Semelhança à Interdependência</span>
+          <span class="chain-icon">+</span>
+        </button>
+        <div class="chain-body" id="c2-body">
+          <div class="chain-body-inner">
+            <ol class="chain-steps">
+              <li>Sociedade tradicional, pequena e homogênea (semelhança entre indivíduos)</li>
+              <li>Industrialização e especialização crescente do trabalho</li>
+              <li>Sociedade moderna e complexa, coesa pela interdependência funcional</li>
+              <li>Falha na integração entre as partes do sistema</li>
+              <li>Resultado: Anomia — crise marcada pela ausência de regras claras</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="chain reveal" id="chain-c3">
+        <button class="chain-header" onclick="toggleChain('c3')" aria-expanded="false">
+          <span class="chain-num">III</span>
+          <span class="chain-title">Da Vigilância à Docilidade</span>
+          <span class="chain-icon">+</span>
+        </button>
+        <div class="chain-body" id="c3-body">
+          <div class="chain-body-inner">
+            <ol class="chain-steps">
+              <li>Instituições disciplinares organizam corpos no espaço e no tempo (escola, fábrica, prisão)</li>
+              <li>Vigilância constante e observação hierárquica</li>
+              <li>Indivíduo internaliza a norma — passa a se autovigiar</li>
+              <li>Corpo se torna dócil e produtivo (anátomo-política)</li>
+              <li>Resultado: o poder se exerce sem precisar de força explícita</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="chain reveal" id="chain-c4">
+        <button class="chain-header" onclick="toggleChain('c4')" aria-expanded="false">
+          <span class="chain-num">IV</span>
+          <span class="chain-title">Da Colonização ao Conflito Global Hoje</span>
+          <span class="chain-icon">+</span>
+        </button>
+        <div class="chain-body" id="c4-body">
+          <div class="chain-body-inner">
+            <ol class="chain-steps">
+              <li>Expansão europeia e reordenamentos territoriais (Grandes Navegações; tratados pós-guerras como Lausanne 1923 e a partilha da ONU em 1947)</li>
+              <li>Fronteiras artificiais e povos sem Estado reconhecido</li>
+              <li>Disputas étnicas, religiosas e por recursos naturais se acumulam</li>
+              <li>Conflito armado atual (Curdos, Palestina, Sudão, RDC)</li>
+              <li>Resultado: repercussão internacional e tentativas de mediação (ONU, TPI) com resultados limitados</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= GRADE DE CONCEITOS-CHAVE ======================= -->
+  <div class="concept-grid" id="conceitos-chave">
+    <div class="concept-card reveal">
+      <span class="concept-icon">⚖️</span>
+      <span class="concept-label">Termo Médio</span>
+      <p class="concept-text">Conecta as duas premissas mas nunca aparece na conclusão — ignorar essa regra invalida o silogismo.</p>
+    </div>
+    <div class="concept-card reveal">
+      <span class="concept-icon">🎭</span>
+      <span class="concept-label">Verdade × Validade</span>
+      <p class="concept-text">Um argumento pode ser logicamente válido mesmo com premissas materialmente falsas.</p>
+    </div>
+    <div class="concept-card reveal">
+      <span class="concept-icon">🧩</span>
+      <span class="concept-label">Fato Social</span>
+      <p class="concept-text">Exterior, coercitivo e geral — Durkheim define assim o objeto próprio da Sociologia.</p>
+    </div>
+    <div class="concept-card reveal">
+      <span class="concept-icon">👁️</span>
+      <span class="concept-label">Panoptismo</span>
+      <p class="concept-text">Vigilância que se torna interna: o indivíduo aprende a vigiar a si mesmo.</p>
+    </div>
+    <div class="concept-card reveal">
+      <span class="concept-icon">🌆</span>
+      <span class="concept-label">Cidades Globais</span>
+      <p class="concept-text">Nós estratégicos de fluxos financeiros e políticos, nem sempre capitais — caso de Frankfurt.</p>
+    </div>
+    <div class="concept-card reveal">
+      <span class="concept-icon">🕊️</span>
+      <span class="concept-label">Apatridia Curda</span>
+      <p class="concept-text">O maior povo sem Estado do mundo, dividido por um tratado de 1923.</p>
+    </div>
+  </div>
+
+  <!-- ======================= SIMULADO DISSERTATIVO ======================= -->
+  <section class="simulado-section" id="simulado">
+    <div class="part-header reveal">
+      <span class="part-label">Treino Dissertativo</span>
+      <h2 class="part-title">Simulado</h2>
+    </div>
+
+    <div class="sim-sources reveal">
+      <div class="source-card">
+        <span class="source-label">Fonte 1 · Texto de apoio</span>
+        <p>A globalização contemporânea carrega uma dupla face diante dos conflitos armados. De um lado, o mesmo fluxo de capitais, armas e informações que a caracteriza acelera o financiamento de guerrilhas e amplia, em escala mundial, disputas que antes ficariam restritas a uma região. De outro, a interdependência econômica entre os países e a atuação de organismos internacionais — como a ONU e o Tribunal Penal Internacional — abrem canais de mediação e responsabilização, ainda que com resultados limitados diante da complexidade das causas étnicas, religiosas e territoriais envolvidas.</p>
+      </div>
+      <div class="source-card">
+        <span class="source-label">Fonte 2 · Mapa esquemático (ilustrativo)</span>
+        <svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mapa esquemático de focos de tensão citados no material: Europa, Oriente Médio e África">
+          <rect x="10" y="20" width="90" height="60" rx="4" fill="none" stroke="var(--gold)" stroke-width="1.2"/>
+          <text x="55" y="45" text-anchor="middle" font-family="Cormorant SC, serif" font-size="13" fill="var(--cream)">Europa</text>
+          <text x="55" y="64" text-anchor="middle" font-family="Cormorant Garamond, serif" font-style="italic" font-size="10.5" fill="var(--cream-soft)">Neonazismo / AfD</text>
+
+          <rect x="115" y="90" width="95" height="60" rx="4" fill="none" stroke="var(--gold)" stroke-width="1.2"/>
+          <text x="162" y="115" text-anchor="middle" font-family="Cormorant SC, serif" font-size="13" fill="var(--cream)">Oriente Médio</text>
+          <text x="162" y="134" text-anchor="middle" font-family="Cormorant Garamond, serif" font-style="italic" font-size="10.5" fill="var(--cream-soft)">Curdos / Palestina</text>
+
+          <rect x="20" y="150" width="95" height="60" rx="4" fill="none" stroke="var(--red)" stroke-width="1.2"/>
+          <text x="67" y="175" text-anchor="middle" font-family="Cormorant SC, serif" font-size="13" fill="var(--cream)">África</text>
+          <text x="67" y="194" text-anchor="middle" font-family="Cormorant Garamond, serif" font-style="italic" font-size="10.5" fill="var(--cream-soft)">Sudão / RDC</text>
+
+          <line x1="100" y1="50" x2="115" y2="110" stroke="var(--gold)" stroke-width="1" stroke-dasharray="3 4" opacity=".6"/>
+          <line x1="115" y1="130" x2="67" y2="150" stroke="var(--gold)" stroke-width="1" stroke-dasharray="3 4" opacity=".6"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="sim-questions">
+
+      <div class="sim-q reveal" id="sq1">
+        <button class="sim-q-header" onclick="toggleSimQ('sq1')" aria-expanded="false">
+          <div class="sim-q-badges"><span class="badge">Fonte 1</span><span class="badge">Geografia</span></div>
+          <div class="sim-q-toprow"><span class="sim-q-title">1. A partir da Fonte 1, explique por que a globalização é apontada como fator que, ao mesmo tempo, intensifica e tenta mediar conflitos armados contemporâneos.</span><span class="sim-q-icon">+</span></div>
+        </button>
+        <div class="sim-q-body" id="sq1-body">
+          <div class="sim-q-body-inner">
+            <div class="sim-q-block"><span class="sim-q-block-label">Gabarito comentado</span><p>A resposta precisa nomear as duas faces: (1) fluxos de capitais e informações que facilitam o financiamento e a difusão de conflitos locais em escala global; (2) a interdependência econômica e a atuação de organismos internacionais (ONU, TPI) como tentativa de mediação. Um exemplo concreto do material — Curdos, Palestina, Sudão ou RDC — fortalece a resposta.</p></div>
+            <div class="sim-q-block"><span class="sim-q-block-label">Dicas de redação</span><p>Estruture em dois parágrafos curtos: um para cada face da globalização. Cite ao menos um exemplo nominal para sair da generalidade.</p></div>
+            <div class="sim-q-block"><span class="sim-q-block-label">Armadilhas a evitar</span><p>Não trate globalização como sinônimo de "americanização" ou apenas de comércio — o texto pede a relação específica com conflitos.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sim-q reveal" id="sq2">
+        <button class="sim-q-header" onclick="toggleSimQ('sq2')" aria-expanded="false">
+          <div class="sim-q-badges"><span class="badge">Fonte 2</span><span class="badge">Sociologia</span><span class="badge">Geografia</span></div>
+          <div class="sim-q-toprow"><span class="sim-q-title">2. Usando a Fonte 2 e os conceitos sociológicos estudados, relacione a formação de identidades étnicas sem Estado — como a dos curdos — com a noção de coesão social de Durkheim.</span><span class="sim-q-icon">+</span></div>
+        </button>
+        <div class="sim-q-body" id="sq2-body">
+          <div class="sim-q-body-inner">
+            <div class="sim-q-block"><span class="sim-q-block-label">Gabarito comentado</span><p>Espera-se o uso preciso dos termos "solidariedade mecânica" e "solidariedade orgânica": grupos como os curdos podem manter forte coesão interna baseada em semelhança cultural, língua e história compartilhada — traço de solidariedade mecânica — mesmo sem contar com a estrutura jurídica de um Estado. Vale contrastar com a solidariedade orgânica típica dos Estados-nação modernos, baseada em interdependência funcional entre instituições. Situar o caso curdo no Tratado de Lausanne (1923) mostra domínio do conteúdo de Geografia.</p></div>
+            <div class="sim-q-block"><span class="sim-q-block-label">Dicas de redação</span><p>Use os termos técnicos de Durkheim entre aspas conceituais e defina-os brevemente antes de aplicá-los ao caso curdo.</p></div>
+            <div class="sim-q-block"><span class="sim-q-block-label">Armadilhas a evitar</span><p>Não use "mecânica" com sentido pejorativo de atraso — e não esqueça de citar o evento histórico (Lausanne, 1923) que embasa o caso.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sim-q reveal" id="sq3">
+        <button class="sim-q-header" onclick="toggleSimQ('sq3')" aria-expanded="false">
+          <div class="sim-q-badges"><span class="badge">Fonte 1</span><span class="badge">Fonte 2</span><span class="badge">Filosofia</span><span class="badge">Sociologia</span><span class="badge">Geografia</span></div>
+          <div class="sim-q-toprow"><span class="sim-q-title">3. Com base nas fontes e nos conteúdos das três disciplinas, disserte sobre como o exercício do poder — do Estado aos dispositivos contemporâneos de vigilância — se relaciona com as dinâmicas de conflito e (des)ordem global apresentadas.</span><span class="sim-q-icon">+</span></div>
+        </button>
+        <div class="sim-q-body" id="sq3-body">
+          <div class="sim-q-body-inner">
+            <div class="sim-q-block"><span class="sim-q-block-label">Gabarito comentado</span><p>Resposta de síntese: parte do biopoder e panoptismo de Foucault (o poder que administra a vida e se exerce por autovigilância) e conecta com o controle de informações discutido em Geografia (caso Snowden/NSA, LGPD) como uma forma atual de vigilância em rede. Pode-se acrescentar uma camada filosófica: assim como um silogismo pode ser formalmente válido mas materialmente falso, discursos de Estado que justificam conflitos armados podem soar logicamente coerentes sem corresponder à verdade dos fatos — ligando a distinção "verdade × validade" à forma como narrativas oficiais constroem legitimidade.</p></div>
+            <div class="sim-q-block"><span class="sim-q-block-label">Dicas de redação</span><p>Siga a estrutura dissertativa-argumentativa: introdução com tese, desenvolvimento com pelo menos dois conceitos nomeados (um de Sociologia, um de Geografia ou Filosofia) e conclusão. Se o formato pedir, inclua uma proposta de intervenção coerente com o tema.</p></div>
+            <div class="sim-q-block"><span class="sim-q-block-label">Armadilhas a evitar</span><p>Não descreva os conflitos sem articulação teórica — cite os autores e conceitos pelo nome. Evite fugir do tema central (poder e vigilância) para uma descrição genérica de "guerra no mundo".</p></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======================= FOOTER ======================= -->
+  <footer class="site-footer">
+    <div class="footer-symbol reveal">QED</div>
+    <div class="credits-box reveal">
+      <span class="fp">Feito por</span>
+      <div class="name">Marco Polo</div>
+      <a href="https://instagram.com/marco_polo_ofc" target="_blank" rel="noopener">@marco_polo_ofc</a>
+    </div>
+    <div class="footer-cols reveal">
+      <div class="col">
+        <span class="col-title">Materiais fornecidos por</span>
+        <p>Prof. André Soares dos Santos</p>
+        <p>Profa. Elita Ribeiro</p>
+        <p>Prof. Ricardo Yoshiyuki Nukui</p>
+      </div>
+      <div class="col">
+        <span class="col-title">Declaração educacional</span>
+        <p>Feito de forma independente para fins educacionais, a partir de material de aula e anotações próprias.</p>
+      </div>
+    </div>
+    <div class="footer-final">Ciências Humanas · Lógica, Sociedade e Geopolítica · Uso educacional não comercial</div>
+  </footer>
+
+</div>
+<!-- END_PANEL_GUIA -->
+
+<style>
+/* ===== PAINEL ALTERNATIVO — RESUMÃO RÁPIDO ===== */
+#panel-resumo{background:#fdf6e6; color:#3a2c1f;}
+.quick-hero{background:linear-gradient(135deg,#ffe9a8,#ffd1a3 55%,#c9f2e6); padding:6.5rem 1.5rem 3rem; text-align:center; border-bottom:6px solid #fff;}
+.quick-hero h1{font-family:'Fredoka One',cursive; font-size:clamp(2rem,6vw,3.1rem); color:#5c3d0a; margin:0 0 .75rem;}
+.quick-hero p{font-family:'Nunito',sans-serif; font-weight:700; color:#6b4a2a; max-width:520px; margin:0 auto 1.5rem; font-size:1.05rem;}
+.quick-cta{font-family:'Nunito',sans-serif; font-weight:800; font-size:.9rem; background:#5c3d0a; color:#fff9ec; border:none; border-radius:30px; padding:.75rem 1.6rem; cursor:pointer; box-shadow:3px 3px 0 rgba(0,0,0,.15); transition:transform .2s ease;}
+.quick-cta:hover{transform:translateY(-2px);}
+.quick-section{max-width:920px; margin:0 auto; padding:3.5rem 1.5rem 1rem;}
+.quick-section-title{font-family:'Fredoka One',cursive; font-size:1.6rem; margin:0 0 1.5rem; color:#5c3d0a; display:flex; align-items:center; gap:.6rem;}
+.quick-card{--accent:#e07a3f; border-radius:18px; border:3px solid var(--accent); background:#fffdf7; padding:1.6rem 1.8rem; margin-bottom:1.8rem; box-shadow:6px 6px 0 rgba(0,0,0,.08);}
+.quick-card h3{font-family:'Fredoka One',cursive; font-size:1.25rem; color:var(--accent); margin:0 0 1rem;}
+.quick-card ul{font-family:'Nunito',sans-serif; font-weight:600; padding-left:1.3rem; margin:0;}
+.quick-card li{margin-bottom:.55rem; font-size:.97rem; color:#4a3620;}
+.postit{background:#ffe999; transform:rotate(-1deg); padding:1rem 1.2rem 1rem 1.6rem; border-radius:2px; box-shadow:3px 4px 8px rgba(0,0,0,.15); font-family:'Nunito',sans-serif; font-weight:700; font-size:.9rem; color:#5c4409; margin-top:1.1rem; position:relative;}
+.postit::before{content:'📌'; position:absolute; top:-14px; left:10px; font-size:1.1rem;}
+.chip-row{display:flex; flex-wrap:wrap; gap:.6rem; margin-top:.5rem;}
+.chip{font-family:'Nunito',sans-serif; font-weight:800; font-size:.83rem; padding:.5rem 1rem; border-radius:20px; background:#fff; border:2px solid #e0c56a; color:#5c4409; box-shadow:3px 3px 0 rgba(0,0,0,.06);}
+.quick-chain{border-radius:14px; border:2px solid #f0b27a; background:#fffdf7; margin-bottom:1rem; overflow:hidden; box-shadow:4px 4px 0 rgba(0,0,0,.06);}
+.quick-chain-header{width:100%; display:flex; align-items:center; gap:.8rem; background:#fff3e0; border:none; cursor:pointer; padding:1rem 1.3rem; font-family:'Fredoka One',cursive; font-size:1rem; color:#a85a1e; text-align:left;}
+.quick-chain-arrow-badge{background:#e07a3f; color:#fff; width:28px; height:28px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:.85rem; flex-shrink:0;}
+.quick-chain-title{flex:1;}
+.quick-chain-icon{font-size:1.15rem; transition:transform .3s ease; flex-shrink:0;}
+.quick-chain.open .quick-chain-icon{transform:rotate(45deg);}
+.quick-chain-body{max-height:0; overflow:hidden; transition:max-height .4s ease;}
+.quick-chain-body-inner{padding:0 1.3rem 1.2rem 1.3rem; font-family:'Nunito',sans-serif;}
+.quick-chain-steps{list-style:none; padding:0; margin:0;}
+.quick-chain-steps li{display:flex; align-items:flex-start; gap:.6rem; margin-bottom:.55rem; font-size:.9rem; color:#4a3620; font-weight:600;}
+.quick-chain-steps li .step-arrow{background:#e07a3f; color:#fff; border-radius:50%; width:20px; height:20px; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:.68rem; margin-top:.1rem;}
+.quick-sim-list{list-style:none; padding:0; margin:0 0 .5rem;}
+.quick-sim-list li{background:#fffdf7; border:2px solid #b8e0d2; border-radius:14px; padding:1rem 1.3rem; margin-bottom:.9rem; font-family:'Nunito',sans-serif; font-weight:700; color:#2a6b5c; box-shadow:4px 4px 0 rgba(0,0,0,.05); font-size:.94rem;}
+.quick-note{font-family:'Nunito',sans-serif; font-weight:700; font-style:italic; color:#8a6a3a; text-align:center; margin-top:.5rem; font-size:.9rem;}
+.quick-footer{max-width:920px; margin:0 auto; padding:2rem 1.5rem 6rem; text-align:center;}
+.quick-credits{display:inline-block; background:#fffdf7; border:3px solid #e0c56a; border-radius:18px; padding:1.4rem 2rem; box-shadow:5px 5px 0 rgba(0,0,0,.08); font-family:'Nunito',sans-serif;}
+.quick-credits .qc-label{font-weight:800; font-size:.7rem; letter-spacing:.14em; text-transform:uppercase; color:#a85a1e; display:block; margin-bottom:.4rem;}
+.quick-credits .qc-name{font-family:'Fredoka One',cursive; font-size:1.4rem; color:#5c3d0a; margin-bottom:.3rem;}
+.quick-credits a{color:#a85a1e; font-weight:700; text-decoration:none;}
+.quick-credits a:hover{text-decoration:underline;}
+@media(max-width:760px){.quick-card{padding:1.3rem 1.4rem;}}
+</style>
+
+<div class="panel" id="panel-resumo">
+
+  <header class="quick-hero" id="r-inicio">
+    <h1>⚡ Resumão Rápido</h1>
+    <p>Filosofia, Sociologia e Geografia num formato enxuto — para revisar rápido antes da prova.</p>
+    <button class="quick-cta" onclick="switchTab('guia')">Ver Guia de Prova completo →</button>
+  </header>
+
+  <section class="quick-section" id="r-filosofia">
+    <h2 class="quick-section-title">🏛️ Filosofia</h2>
+    <div class="quick-card" style="--accent:#7c5cbf;">
+      <h3>Silogismo &amp; Validade</h3>
+      <ul>
+        <li>Silogismo = premissa maior + premissa menor + conclusão (3 proposições, 3 termos)</li>
+        <li>Termo médio conecta as premissas, mas <b>nunca</b> aparece na conclusão</li>
+        <li>Verdade (fatos reais) ≠ Validade (estrutura lógica) — dá para ser válido e falso ao mesmo tempo</li>
+        <li>2 premissas negativas → nada se conclui / 2 particulares → nada se conclui</li>
+        <li>A conclusão sempre segue a premissa mais fraca (particular ou negativa)</li>
+      </ul>
+      <div class="postit">Termo médio na conclusão = erro clássico de prova!</div>
+    </div>
+  </section>
+
+  <section class="quick-section" id="r-sociologia">
+    <h2 class="quick-section-title">🧭 Sociologia</h2>
+    <div class="quick-card" style="--accent:#2a9d8f;">
+      <h3>Marx, Durkheim &amp; Foucault</h3>
+      <ul>
+        <li>Marx: mais-valia = trabalho não pago virando lucro; alienação = trabalhador não domina o processo</li>
+        <li>Durkheim: Fato Social = exterior + coercitivo + geral</li>
+        <li>Mecânica = tradicional/semelhança · Orgânica = moderna/interdependência</li>
+        <li>Foucault: poder é difuso, não só do Estado; Panóptico = você vigia a si mesmo</li>
+        <li>Biopoder = o poder administra (e controla) a vida da população</li>
+      </ul>
+      <div class="postit">Mecânica NÃO é fábrica/máquina — é a sociedade tradicional!</div>
+    </div>
+  </section>
+
+  <section class="quick-section" id="r-geografia">
+    <h2 class="quick-section-title">🌍 Geografia</h2>
+    <div class="quick-card" style="--accent:#e07a3f;">
+      <h3>Desenvolvimento, Globalização &amp; Conflitos</h3>
+      <ul>
+        <li>IDH (saúde + educação + renda) é uma <b>média</b> — o Gini mostra a desigualdade que ele esconde</li>
+        <li>Fixos + Fluxos = Redes · Cidades Globais nem sempre são capitais (ex: Frankfurt)</li>
+        <li>DIT: desenvolvidos exportam manufaturados/tecnologia; emergentes exportam commodities</li>
+        <li>Curdos = maior povo sem Estado (Tratado de Lausanne, 1923) · Palestina: 1948 → 1967 → Out. 2023</li>
+        <li>África: Sudão (Darfur / Sudão do Sul), Etiópia (Tigré), RDC (M23)</li>
+      </ul>
+      <div class="postit">Mariana + Brumadinho + Barcarena + Maceió = decore os 4 desastres!</div>
+    </div>
+  </section>
+
+  <section class="quick-section" id="r-mapa-mental">
+    <h2 class="quick-section-title">⚡ Cadeias Relâmpago</h2>
+
+    <div class="quick-chain" id="chain-rc1">
+      <button class="quick-chain-header" onclick="toggleChain('rc1')" aria-expanded="false">
+        <span class="quick-chain-arrow-badge">➜</span>
+        <span class="quick-chain-title">Silogismo → Erro de Prova</span>
+        <span class="quick-chain-icon">+</span>
+      </button>
+      <div class="quick-chain-body" id="rc1-body">
+        <div class="quick-chain-body-inner">
+          <ul class="quick-chain-steps">
+            <li><span class="step-arrow">➜</span>Premissas parecem certas</li>
+            <li><span class="step-arrow">➜</span>Forma é testada pelas 8 regras</li>
+            <li><span class="step-arrow">➜</span>Termo médio mal distribuído</li>
+            <li><span class="step-arrow">➜</span>Conclusão logicamente inválida</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="quick-chain" id="chain-rc2">
+      <button class="quick-chain-header" onclick="toggleChain('rc2')" aria-expanded="false">
+        <span class="quick-chain-arrow-badge">➜</span>
+        <span class="quick-chain-title">Semelhança → Interdependência</span>
+        <span class="quick-chain-icon">+</span>
+      </button>
+      <div class="quick-chain-body" id="rc2-body">
+        <div class="quick-chain-body-inner">
+          <ul class="quick-chain-steps">
+            <li><span class="step-arrow">➜</span>Sociedade tradicional (semelhança)</li>
+            <li><span class="step-arrow">➜</span>Industrialização e especialização</li>
+            <li><span class="step-arrow">➜</span>Sociedade moderna (interdependência)</li>
+            <li><span class="step-arrow">➜</span>Falha na integração → Anomia</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="quick-chain" id="chain-rc3">
+      <button class="quick-chain-header" onclick="toggleChain('rc3')" aria-expanded="false">
+        <span class="quick-chain-arrow-badge">➜</span>
+        <span class="quick-chain-title">Vigilância → Docilidade</span>
+        <span class="quick-chain-icon">+</span>
+      </button>
+      <div class="quick-chain-body" id="rc3-body">
+        <div class="quick-chain-body-inner">
+          <ul class="quick-chain-steps">
+            <li><span class="step-arrow">➜</span>Instituições disciplinam corpos</li>
+            <li><span class="step-arrow">➜</span>Vigilância constante</li>
+            <li><span class="step-arrow">➜</span>Indivíduo se autovigia</li>
+            <li><span class="step-arrow">➜</span>Corpo dócil e produtivo</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="quick-chain" id="chain-rc4">
+      <button class="quick-chain-header" onclick="toggleChain('rc4')" aria-expanded="false">
+        <span class="quick-chain-arrow-badge">➜</span>
+        <span class="quick-chain-title">Colonização → Conflito Hoje</span>
+        <span class="quick-chain-icon">+</span>
+      </button>
+      <div class="quick-chain-body" id="rc4-body">
+        <div class="quick-chain-body-inner">
+          <ul class="quick-chain-steps">
+            <li><span class="step-arrow">➜</span>Expansão europeia + tratados (Lausanne 1923, ONU 1947)</li>
+            <li><span class="step-arrow">➜</span>Fronteiras artificiais</li>
+            <li><span class="step-arrow">➜</span>Disputas étnicas e religiosas</li>
+            <li><span class="step-arrow">➜</span>Conflito armado atual → ONU/TPI tentam mediar</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="chip-row">
+      <span class="chip">Termo Médio</span>
+      <span class="chip">Verdade × Validade</span>
+      <span class="chip">Fato Social</span>
+      <span class="chip">Panoptismo</span>
+      <span class="chip">Cidades Globais</span>
+      <span class="chip">Apatridia Curda</span>
+    </div>
+  </section>
+
+  <section class="quick-section" id="r-simulado">
+    <h2 class="quick-section-title">✍️ Simulado — Só os Enunciados</h2>
+    <ul class="quick-sim-list">
+      <li>1. Globalização: intensifica OU media conflitos armados? (Fonte 1)</li>
+      <li>2. Curdos + Durkheim: identidade coletiva sem Estado (Fonte 2)</li>
+      <li>3. Síntese: poder, vigilância e (des)ordem global (Fontes 1 e 2)</li>
+    </ul>
+    <p class="quick-note">Gabarito comentado, dicas de redação e armadilhas completas → aba "Guia de Prova"</p>
+  </section>
+
+  <div class="quick-footer">
+    <div class="quick-credits">
+      <span class="qc-label">Feito por</span>
+      <div class="qc-name">Marco Polo</div>
+      <a href="https://instagram.com/marco_polo_ofc" target="_blank" rel="noopener">@marco_polo_ofc</a>
+    </div>
+  </div>
+
+</div>
+
+<button class="mode-btn" onclick="toggleMode()" aria-label="Alternar modo claro/escuro"><span id="modeIcon">🌙</span></button>
+
+<script>
+let currentMode = 'guia';
+let isLight = false;
+let spyObserver = null;
+const navLinks = document.querySelectorAll('.nav-link');
+
+function setupSpy(){
+  if(spyObserver) spyObserver.disconnect();
+  const prefix = currentMode === 'guia' ? '' : 'r-';
+  const ids = ['inicio','filosofia','sociologia','geografia','mapa-mental','simulado'];
+  const targets = ids.map(id => document.getElementById(prefix + id)).filter(Boolean);
+  spyObserver = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        const cleanId = entry.target.id.replace(/^r-/,'');
+        navLinks.forEach(l => l.classList.toggle('active', l.dataset.target === cleanId));
+      }
+    });
+  }, {rootMargin:'-40% 0px -50% 0px', threshold:0});
+  targets.forEach(t => spyObserver.observe(t));
+}
+
+function switchTab(mode){
+  currentMode = mode;
+  document.getElementById('panel-guia').classList.toggle('active', mode === 'guia');
+  document.getElementById('panel-resumo').classList.toggle('active', mode === 'resumo');
+  document.getElementById('tabGuia').classList.toggle('active', mode === 'guia');
+  document.getElementById('tabResumo').classList.toggle('active', mode === 'resumo');
+  const prefix = mode === 'guia' ? '' : 'r-';
+  navLinks.forEach(l => l.setAttribute('href', '#' + prefix + l.dataset.target));
+  document.querySelectorAll('#panel-' + mode + ' .reveal').forEach(el => el.classList.add('visible'));
+  setupSpy();
+  window.scrollTo({top:0, behavior:'instant'});
+}
+
+function toggleChain(id){
+  const chain = document.getElementById('chain-' + id);
+  const body = document.getElementById(id + '-body');
+  if(!chain || !body) return;
+  const isOpen = chain.classList.contains('open');
+  const container = chain.parentElement;
+  container.querySelectorAll('.chain.open, .quick-chain.open').forEach(c => {
+    if(c !== chain){
+      c.classList.remove('open');
+      const b = c.querySelector('.chain-body, .quick-chain-body');
+      if(b) b.style.maxHeight = null;
+      const h = c.querySelector('.chain-header, .quick-chain-header');
+      if(h) h.setAttribute('aria-expanded','false');
+    }
+  });
+  const header = chain.querySelector('.chain-header, .quick-chain-header');
+  if(isOpen){
+    chain.classList.remove('open');
+    body.style.maxHeight = null;
+    if(header) header.setAttribute('aria-expanded','false');
+  } else {
+    chain.classList.add('open');
+    body.style.maxHeight = body.scrollHeight + 'px';
+    if(header) header.setAttribute('aria-expanded','true');
+  }
+}
+
+function toggleSimQ(id){
+  const q = document.getElementById(id);
+  const body = document.getElementById(id + '-body');
+  if(!q || !body) return;
+  const isOpen = q.classList.contains('open');
+  const container = q.parentElement;
+  container.querySelectorAll('.sim-q.open').forEach(c => {
+    if(c !== q){
+      c.classList.remove('open');
+      c.querySelector('.sim-q-body').style.maxHeight = null;
+      c.querySelector('.sim-q-header').setAttribute('aria-expanded','false');
+    }
+  });
+  if(isOpen){
+    q.classList.remove('open');
+    body.style.maxHeight = null;
+    q.querySelector('.sim-q-header').setAttribute('aria-expanded','false');
+  } else {
+    q.classList.add('open');
+    body.style.maxHeight = body.scrollHeight + 'px';
+    q.querySelector('.sim-q-header').setAttribute('aria-expanded','true');
+  }
+}
+
+function toggleMode(){
+  isLight = !isLight;
+  document.body.classList.toggle('light-mode', isLight);
+  document.getElementById('modeIcon').textContent = isLight ? '☀️' : '🌙';
+}
+
+window.addEventListener('scroll', () => {
+  const el = document.documentElement;
+  const scrollable = el.scrollHeight - el.clientHeight;
+  const pct = scrollable > 0 ? (el.scrollTop / scrollable) * 100 : 0;
+  document.getElementById('progressBar').style.width = pct + '%';
+});
+
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, {threshold:0.12});
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+setupSpy();
+</script>
+</body>
+</html>
+</body>
+</html>
